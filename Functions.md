@@ -7,7 +7,7 @@ There are new functions to easily handle the new custom classes.
 ### AddCustomClass(CLASS_NAME, CLASS_TABLE)
 CLASS_NAME: the name of the custom class
 
-CLASS_TABLE: the role data of the custom class (see [CLASSES](https://github.com/Alf21/TTT2/wiki/CLASSES))
+CLASS_TABLE: the role data of the custom class (see [CLASSES](https://github.com/Alf21/TTTC/wiki/CLASSES))
 
 This function should never be used/called just for SERVER or CLIENT (keep it outside)!
 With the help of this method, you can add custom classes simply!
