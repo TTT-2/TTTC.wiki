@@ -1,58 +1,36 @@
 Here is the main template for a class:
 
-(shooter.lua of [Shooter Class](https://github.com/Alf21/tttc-class_shooter/blob/master/lua/autorun/shooter.lua))
+(tttc_pack1_alf21.lua of [ClassPack#1](https://github.com/Alf21/tttc-class_pack/blob/master/lua/autorun/tttc_pack1_alf21.lua))
 
 ````lua
 AddCSLuaFile()
 
-AddCustomClass("SHOOTER", {
-    --color = Color(),
-    name = "shooter"
-})
+hook.Add("TTTCPreClassesInit", "InitClassPackOne", function()
+    AddCustomClass("MANIPULATOR", {
+        --color = Color(),
+        name = "manipulator",
+        weapons = {
+            "weapon_ttt_satm"
+        },
+        items = {
+            -- here you can insert some items like: EQUIP_ASC
+        }
+    })
+end)
 
-hook.Add("TTT2_FinishedClassesSync", "TTT2ClassShooterInit", function(ply, first)
+hook.Add("TTTCFinishedClassesSync", "TTTCClassPackInit", function(ply, first)
 	if CLIENT and first then -- just on client and first init !
 
 		-- setup here is not necessary but if you want to access the role data, you need to start here
 		-- setup basic translation !
-		LANG.AddToLanguage("English", CLASSES.SHOOTER.name, "Shooter")
+		LANG.AddToLanguage("English", CLASSES.MANIPULATOR.name, "Manipulator")
         
         -- just this language too
-		LANG.AddToLanguage("Deutsch", CLASSES.SHOOTER.name, "Shooter")
+		LANG.AddToLanguage("Deutsch", CLASSES.MANIPULATOR.name, "Manipulierer")
     end
 end)
-
-if SERVER then
-    --[[
-    hook.Add("TTT2_ReceiveCustomClass", "TTT2ClassShooterSetup", function(ply)
-        --ply:Give("") ...
-    end)
-    ]]--
-    
-    function FillClips(ply, wep)
-        if wep:Clip1() < 255 then 
-            wep:SetClip1(250) 
-        end
-
-        if wep:Clip2() < 255 then 
-            wep:SetClip2(250) 
-        end
-        
-        if wep:GetPrimaryAmmoType() == 10 or wep:GetPrimaryAmmoType() == 8 then
-            ply:GiveAmmo(9 - ply:GetAmmoCount(wep:GetPrimaryAmmoType()), wep:GetPrimaryAmmoType(), true)
-        elseif wep:GetSecondaryAmmoType() == 9 or wep:GetSecondaryAmmoType() == 2 then
-            ply:GiveAmmo(9 - ply:GetAmmoCount(wep:GetSecondaryAmmoType()), wep:GetSecondaryAmmoType(), true)
-        end
-    end
-    
-    hook.Add("Tick", "TTT2ClassShooterTick", function()
-        for _, ply in pairs(player.GetAll()) do
-            if ply:Alive() and ply:GetActiveWeapon() and ply:HasCustomClass() and ply:GetCustomClass() == CLASSES.SHOOTER.index then
-                FillClips(ply, ply:GetActiveWeapon())
-            end
-        end
-    end)
-end
 ````
+
+For some deeper class creation, look at [the Shooter class](https://github.com/Alf21/tttc-class_shooter/blob/master/lua/autorun/shooter.lua)
 
 ## DON'T forget to rename the hooks if you Copy&Paste!
